@@ -2,31 +2,32 @@
 
 This is the source for **https://digital.quizykoo.com** — a pay-per-test quiz app for Indian kids aged 7–11 (Vikas Gupta's project). Next.js 14, static export (`output: 'export'` in `next.config.js`), deployed to GitHub Pages via `.github/workflows/deploy.yml`. Custom domain is set via `public/CNAME` (`digital.quizykoo.com`), served at the domain root (no base path).
 
-## What just changed (this handoff)
+## What just changed (this handoff — v3, "designed afresh")
 
-The homepage hero and a new "Who it's for" section were redesigned for more vibrancy and to speak to three audiences — kids, parents, teachers — in one glance. Changes are already applied in this checkout:
+The owner asked to discard the previous homepage redesign entirely and start over with a bolder, more editorial visual concept. That concept was first designed and approved as a standalone Claude "Design" canvas (multi-artboard mockup), then translated into real code here. **`src/components/HomeScreen.tsx` was fully rewritten** — every section below is new or restyled, but all real app behavior (topic picking, age-mode toggling, pricing CTAs) is unchanged and still wired to the same handlers/components as before:
 
-- **`src/components/HomeScreen.tsx`**
-  - Hero right-hand visual: now a large `Koo` mascot (state `cheering`) plus three small stat chips ("10 topics", "170+ questions", "₹15 per test"), replacing the old static mock quiz-card UI.
-  - Hero row is responsive: stacks vertically on mobile (`flexDirection: column` below 1024px), side-by-side on desktop.
-  - New **`#who-its-for`** section right after the hero: three persona illustrations (kid / parent / teacher) with a colored tag, title, and one-liner each — no bordered card wrapper, images sit directly on the section background with a soft drop-shadow so they feel native to the page rather than "stock photos in a box."
+- **Hero** — bigger, bolder headline ("Play Smart. Learn Fast.") in four accent colors, a rotated pill badge ("AGES 7–11 · INDIA'S FAVOURITE QUIZ APP"), soft oversized color-blob decorations behind the content, and the existing `Koo` mascot (state `cheering`) with three scattered/rotated stat badges ("10 topics", "170+ questions", "₹15 / test") instead of a plain stacked layout. `AgeChips` and the two CTA buttons are reused unchanged.
+- **"Who it's for"** — now a full-bleed navy (`#15235E`) editorial section with three alternating numbered rows (01 kid / 02 parent / 03 teacher), each persona image sitting directly on the dark background (drop-shadow only, no card), alternating left/right on desktop.
+- **"How it works"** — three numbered circular steps connected by a dashed horizontal line on desktop (hidden on mobile), replacing the previous flat grid.
+- **Topics** — section header restyled (eyebrow label + heading + live question-bank count), but **`TopicGrid` itself is untouched and still fully functional** (real counts, `onPick` wiring, selection state).
+- **FAQ** — section header restyled to match the new eyebrow/heading pattern; **`FaqGrid` component itself is untouched**.
+- **Pricing** — cards restyled (cream vs. raised navy "Popular" card with a rotated badge), but still call the same `onGo('packs')` handler as before — no pricing logic changed.
+- **New closing CTA band** — a final full-width navy section with the `Koo` mascot (state `idle`) and a last "Try free quiz" button, which didn't exist in the previous version.
 
-- **`src/components/AgeChips.tsx`**
-  - The Explorer/Champion age-mode toggle now uses two new mascot images (`koo-explorer.jpg`, `koo-champion.jpg`) instead of generic wink/star-struck crops, tying the age toggle into the same character art.
+No new image assets were added in this pass — the new design reuses existing files already in `public/images/` (`koo-cheering.jpg`, `koo-idle.jpg`, `persona-kid.jpg`, `persona-parent.jpg`, `persona-teacher.jpg`, `koo-explorer.jpg`, `koo-champion.jpg`).
 
-- **New images added to `public/images/`** (all AI-generated via a prompt set, in the same flat-shaded "sticker" style as the existing Koo mascot art, cream `#FBF7EC`-matching backgrounds):
-  - `persona-kid.jpg`, `persona-parent.jpg`, `persona-teacher.jpg` — used in the "Who it's for" row.
-  - `koo-explorer.jpg`, `koo-champion.jpg` — used in `AgeChips.tsx`.
+`src/components/AgeChips.tsx` is unchanged from the previous handoff (already uses the `koo-explorer.jpg` / `koo-champion.jpg` mascot images).
 
-## Rejected direction (context, don't redo)
+## Rejected directions (context, don't redo)
 
-An earlier attempt used a single wide "hero scene" image showing Koo + a parent/child + a teacher all composited into one picture. The owner rejected it — it read as a collage of three separately-generated vignettes glued together rather than one believable scene, and the art style was softer/more generic than the existing Koo mascot. Don't regenerate that composite; the per-persona single-character images (already in place) work better and are what's currently wired up.
+1. An early attempt used a single wide "hero scene" image compositing Koo + a parent/child + a teacher into one picture. Rejected as a collage of glued-together vignettes in a softer, more generic art style. Don't regenerate it.
+2. The *previous* homepage version (v2 — Koo + stat chips in a plain hero, boxed "Who it's for" cards, flat "how it works" grid) was explicitly discarded by the owner in favor of this v3 "afresh" redesign. Don't revert to it.
 
 ## Known gaps / things to verify
 
-- **Build has not been run or verified.** The environment this was developed in had network access disabled, so `npm ci` / `npm run build` could not be executed. Please run a full build (`npm install && npm run build`) before deploying, and fix any TypeScript/lint issues that turn up.
+- **Build has not been run or verified.** The environment this was developed in had network access disabled, so `npm ci` / `npm run build` could not be executed. Please run a full build (`npm install && npm run build`) before deploying, and fix any TypeScript/lint issues that turn up — in particular, double-check the inline-style objects in the new `HomeScreen.tsx` sections (hero decorative blobs, "who it's for" alternating rows, pricing cards) compile cleanly under strict TS.
 - `CheckoutScreen.tsx` is an explicitly-labeled simulated payment ("Prototype: tap Pay to simulate payment") — no real UPI gateway is wired up. Not part of this handoff's scope, just noted for awareness.
-- The "170+ questions" stat chip in the hero is an approximate round number based on `src/data/all_questions.json`'s actual per-topic counts at the time of writing (sum ≈170). Recompute if the question bank changes.
+- The "170+ questions" stat badge in the hero is an approximate round number based on `src/data/all_questions.json`'s actual per-topic counts at the time of writing (sum ≈170). Recompute if the question bank changes.
 - No automated tests exist in this repo.
 
 ## Deploy

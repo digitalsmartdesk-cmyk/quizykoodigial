@@ -17,6 +17,12 @@ const STEPS = [
   { c: '#5DCC4E', t: 'Play & celebrate', b: 'Answer 10 questions, see your score instantly, and celebrate with Koo. No waiting, no signup.' },
 ];
 
+const WHO_ITS_FOR = [
+  { img: '/images/persona-kid.jpg', alt: 'A boy celebrating with his phone after a quiz', tag: 'For Kids', tagBg: '#FFEEE0', tagColor: '#FF8A2C', title: 'Fun first', body: 'Fun 10-question tests, instant feedback, and a score to celebrate every time.' },
+  { img: '/images/persona-parent.jpg', alt: 'A mother and daughter looking at a tablet together', tag: 'For Parents', tagBg: '#EAF1FC', tagColor: '#2D6CDF', title: 'Peace of mind', body: 'No subscription, no ads, no login needed. Pay only for the tests you use.' },
+  { img: '/images/persona-teacher.jpg', alt: 'A teacher giving a thumbs-up by a classroom whiteboard', tag: 'For Teachers', tagBg: '#EAF7E9', tagColor: '#3FA832', title: 'Curriculum-aligned', body: '10 subjects reviewed by educators, mapped to what kids are already learning.' },
+];
+
 const PRICES = [
   { label: 'Single test', price: '₹15', desc: 'One topic · 10 questions', cta: 'Get a test' },
   { label: '5-test pack', price: '₹59', desc: 'Save 21% · any 5 topics', cta: 'Get 5 tests', hot: true },
@@ -32,7 +38,7 @@ export default function HomeScreen({ L, ageMode, counts, total, onAge, onTopic, 
   return (
     <div style={{ animation: 'fadeUp 0.4s ease' }}>
       <section style={{ padding: `${L.desktop ? 80 : 40}px 0` }}>
-        <div style={{ ...container(L.pad), display: 'flex', alignItems: 'center', gap: 56, minHeight: L.desktop ? 500 : 0 }}>
+        <div style={{ ...container(L.pad), display: 'flex', flexDirection: L.desktop ? 'row' : 'column', alignItems: L.desktop ? 'center' : 'stretch', gap: L.desktop ? 56 : 32, minHeight: L.desktop ? 500 : 0 }}>
           <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: 22 }}>
             <div style={{ background: '#EAF1FC', borderRadius: 999, padding: '5px 14px', alignSelf: 'flex-start', fontFamily: D, fontWeight: 800, fontSize: 12, color: '#2D6CDF', letterSpacing: '0.05em' }}>Ages 7–11 · India&apos;s favourite quiz app</div>
             <h1 style={{ margin: 0, lineHeight: 1.15 }}>
@@ -51,28 +57,35 @@ export default function HomeScreen({ L, ageMode, counts, total, onAge, onTopic, 
               <span>✓ Curriculum-aligned</span><span>✓ No login needed</span><span>✓ Instant access</span>
             </div>
           </div>
-          {L.desktop && (
-            <div style={{ flexShrink: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 20 }}>
-              <Koo state="idle" size={300} style={{ boxShadow: '0 28px 80px rgba(21,35,94,0.3)', animation: 'kooFloat 3s ease-in-out infinite' }} />
-              <div style={{ width: 320, background: '#fff', borderRadius: 18, padding: 18, boxShadow: '0 8px 32px rgba(0,0,0,0.11)', border: '1.5px solid #E7E2D4' }} aria-hidden>
-                <div style={{ fontFamily: D, fontWeight: 800, fontSize: 10, color: '#9aa3b8', letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: 10 }}>Science &amp; Nature · Q 4 of 10</div>
-                <div style={{ fontFamily: D, fontWeight: 700, fontSize: 15, marginBottom: 12 }}>Which planet is closest to the Sun?</div>
-                <div style={{ display: 'flex', flexDirection: 'column', gap: 7 }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 10, background: '#EAF7E9', border: '2px solid #5DCC4E', borderRadius: 10, padding: '8px 12px' }}>
-                    <div style={{ width: 24, height: 24, borderRadius: 999, background: '#5DCC4E', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: D, fontWeight: 800, fontSize: 11 }}>✓</div>
-                    <span style={{ fontFamily: D, fontWeight: 700, fontSize: 14, flex: 1 }}>Mercury</span>
-                    <span style={{ fontFamily: D, fontWeight: 800, fontSize: 10, color: '#5DCC4E' }}>Correct!</span>
-                  </div>
-                  {[['B', 'Venus'], ['C', 'Mars']].map(([l, t]) => (
-                    <div key={l} style={{ display: 'flex', alignItems: 'center', gap: 10, background: '#F5F3EF', border: '1.5px solid #E7E2D4', borderRadius: 10, padding: '8px 12px', opacity: 0.5 }}>
-                      <div style={{ width: 24, height: 24, borderRadius: 999, background: '#E7E2D4', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: D, fontWeight: 800, fontSize: 11, color: '#9aa3b8' }}>{l}</div>
-                      <span style={{ fontFamily: D, fontWeight: 700, fontSize: 14, color: '#9aa3b8' }}>{t}</span>
-                    </div>
-                  ))}
+          <div style={{ flex: 'none', minWidth: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 20 }}>
+            <Koo state="cheering" size={L.desktop ? 300 : 220} style={{ boxShadow: '0 28px 80px rgba(21,35,94,0.3)', animation: 'kooFloat 3s ease-in-out infinite' }} />
+            <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', justifyContent: 'center' }}>
+              {[['10', 'topics'], ['170+', 'questions'], ['₹15', 'per test']].map(([n, l]) => (
+                <div key={l} style={{ background: '#fff', border: '1.5px solid #E7E2D4', borderRadius: 999, padding: '8px 16px', fontFamily: D, fontWeight: 800, fontSize: 12, color: '#15235E', boxShadow: '0 6px 20px rgba(0,0,0,0.06)', whiteSpace: 'nowrap' }}>
+                  <span style={{ color: '#2D6CDF' }}>{n}</span> {l}
                 </div>
-              </div>
+              ))}
             </div>
-          )}
+          </div>
+        </div>
+      </section>
+
+      <section id="who-its-for" style={{ padding: `${L.secPad}px 0`, background: '#FBF7EC' }}>
+        <div style={container(L.pad)}>
+          <div style={{ textAlign: 'center', marginBottom: L.secGap }}>
+            <h2 style={{ ...secTitle, margin: 0 }}>Made for kids, parents &amp; teachers</h2>
+            <div style={{ fontFamily: U, fontWeight: 600, fontSize: 15, color: '#5b6784', marginTop: 8 }}>Everyone gets something to love.</div>
+          </div>
+          <div style={{ display: 'grid', gridTemplateColumns: L.desktop ? 'repeat(3,1fr)' : '1fr', gap: 32 }}>
+            {WHO_ITS_FOR.map(w => (
+              <div key={w.title} style={{ textAlign: 'center' }}>
+                <img src={w.img} alt={w.alt} style={{ width: '100%', maxWidth: 200, margin: '0 auto 18px', display: 'block', filter: 'drop-shadow(0 16px 24px rgba(21,35,94,0.12))' }} />
+                <div style={{ display: 'inline-block', fontFamily: D, fontWeight: 800, fontSize: 11, letterSpacing: '0.04em', textTransform: 'uppercase', borderRadius: 999, padding: '4px 14px', marginBottom: 10, background: w.tagBg, color: w.tagColor }}>{w.tag}</div>
+                <div style={{ fontFamily: D, fontWeight: 800, fontSize: 18, marginBottom: 6 }}>{w.title}</div>
+                <div style={{ fontFamily: U, fontWeight: 600, fontSize: 14, color: '#5b6784', lineHeight: 1.5, maxWidth: 260, margin: '0 auto' }}>{w.body}</div>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
